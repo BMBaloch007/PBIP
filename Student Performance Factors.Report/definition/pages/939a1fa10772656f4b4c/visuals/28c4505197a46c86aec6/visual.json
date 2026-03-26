@@ -1,0 +1,130 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
+  "name": "28c4505197a46c86aec6",
+  "position": {
+    "x": 580.883291668632,
+    "y": 0,
+    "z": 2000,
+    "height": 641.41880099995285,
+    "width": 687.78642516862408,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "lineStackedColumnComboChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "StudentPerformanceFactors"
+                    }
+                  },
+                  "Property": "Attendance Groups"
+                }
+              },
+              "queryRef": "StudentPerformanceFactors.Attendance Groups",
+              "nativeQueryRef": "Attendance Groups",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "StudentPerformanceFactors"
+                    }
+                  },
+                  "Property": "Average Score"
+                }
+              },
+              "queryRef": "StudentPerformanceFactors.Average Score",
+              "nativeQueryRef": "Average Score"
+            }
+          ]
+        },
+        "Y2": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "StudentPerformanceFactors"
+                    }
+                  },
+                  "Property": "Diff in Average"
+                }
+              },
+              "queryRef": "StudentPerformanceFactors.Diff in Average",
+              "nativeQueryRef": "Diff in Average"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "StudentPerformanceFactors"
+                  }
+                },
+                "Property": "Average Score"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "xAxisReferenceLine": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "value": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "StudentPerformanceFactors"
+                    }
+                  },
+                  "Property": "All Average"
+                }
+              }
+            },
+            "dataLabelShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "0"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

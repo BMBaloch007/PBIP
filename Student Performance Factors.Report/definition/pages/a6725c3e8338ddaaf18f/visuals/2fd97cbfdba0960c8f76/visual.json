@@ -1,0 +1,100 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
+  "name": "2fd97cbfdba0960c8f76",
+  "position": {
+    "x": 388.97284719274245,
+    "y": 616.94699935537631,
+    "z": 13000,
+    "height": 103.03916481926953,
+    "width": 392.83681587346507
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "StudentPerformanceFactors"
+                    }
+                  },
+                  "Property": "School_Type"
+                }
+              },
+              "queryRef": "StudentPerformanceFactors.School_Type",
+              "nativeQueryRef": "School_Type"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "StudentPerformanceFactors"
+                    }
+                  },
+                  "Property": "Total Students"
+                }
+              },
+              "queryRef": "StudentPerformanceFactors.Total Students",
+              "nativeQueryRef": "Total Students"
+            },
+            {
+              "field": {
+                "Arithmetic": {
+                  "Left": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "StudentPerformanceFactors"
+                        }
+                      },
+                      "Property": "Total Students"
+                    }
+                  },
+                  "Right": {
+                    "ScopedEval": {
+                      "Expression": {
+                        "Measure": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "StudentPerformanceFactors"
+                            }
+                          },
+                          "Property": "Total Students"
+                        }
+                      },
+                      "Scope": []
+                    }
+                  },
+                  "Operator": 3
+                }
+              },
+              "queryRef": "Divide(StudentPerformanceFactors.Total Students, ScopedEval(StudentPerformanceFactors.Total Students, []))",
+              "nativeQueryRef": "%GT Total Students"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
+  "name": "7e5ff684126da9d512db",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "height": 316.8454318192538,
+    "width": 995.61593006619182
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "StudentPerformanceFactors"
+                    }
+                  },
+                  "Property": "Exam_Score (bins)"
+                }
+              },
+              "queryRef": "StudentPerformanceFactors.Exam_Score (bins)",
+              "nativeQueryRef": "Exam_Score (bins)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "StudentPerformanceFactors"
+                    }
+                  },
+                  "Property": "Total Students"
+                }
+              },
+              "queryRef": "StudentPerformanceFactors.Total Students",
+              "nativeQueryRef": "Total Students"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "StudentPerformanceFactors"
+                        }
+                      },
+                      "Property": "Attendance"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Sum(StudentPerformanceFactors.Attendance)",
+              "nativeQueryRef": "Average of Attendance"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "StudentPerformanceFactors"
+                        }
+                      },
+                      "Property": "Hours_Studied"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Sum(StudentPerformanceFactors.Hours_Studied)",
+              "nativeQueryRef": "Average of Hours_Studied"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "StudentPerformanceFactors"
+                        }
+                      },
+                      "Property": "Physical_Activity"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Sum(StudentPerformanceFactors.Physical_Activity)",
+              "nativeQueryRef": "Average of Physical_Activity"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "StudentPerformanceFactors"
+                        }
+                      },
+                      "Property": "Previous_Scores"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Sum(StudentPerformanceFactors.Previous_Scores)",
+              "nativeQueryRef": "Average of Previous_Scores"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

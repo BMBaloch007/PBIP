@@ -1,0 +1,128 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
+  "name": "becfa0f2d5e7881a4cfd",
+  "position": {
+    "x": 631.11488451802586,
+    "y": 409.58068015659637,
+    "z": 0,
+    "height": 293.66161973491813,
+    "width": 553.83551090357366,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "StudentPerformanceFactors"
+                    }
+                  },
+                  "Property": "Exam_Score (bins)"
+                }
+              },
+              "queryRef": "StudentPerformanceFactors.Exam_Score (bins)",
+              "nativeQueryRef": "Exam_Score (bins)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "StudentPerformanceFactors"
+                    }
+                  },
+                  "Property": "Total Students"
+                }
+              },
+              "queryRef": "StudentPerformanceFactors.Total Students",
+              "nativeQueryRef": "Total Students"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "StudentPerformanceFactors"
+                        }
+                      },
+                      "Property": "Attendance"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Sum(StudentPerformanceFactors.Attendance)",
+              "nativeQueryRef": "Average of Attendance"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "StudentPerformanceFactors"
+                        }
+                      },
+                      "Property": "Hours_Studied"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Sum(StudentPerformanceFactors.Hours_Studied)",
+              "nativeQueryRef": "Average of Hours_Studied"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "StudentPerformanceFactors"
+                        }
+                      },
+                      "Property": "Physical_Activity"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Sum(StudentPerformanceFactors.Physical_Activity)",
+              "nativeQueryRef": "Average of Physical_Activity"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "StudentPerformanceFactors"
+                        }
+                      },
+                      "Property": "Previous_Scores"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Sum(StudentPerformanceFactors.Previous_Scores)",
+              "nativeQueryRef": "Average of Previous_Scores"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

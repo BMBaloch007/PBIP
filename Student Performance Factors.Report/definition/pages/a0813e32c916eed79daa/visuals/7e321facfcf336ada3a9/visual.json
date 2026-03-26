@@ -1,0 +1,93 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
+  "name": "7e321facfcf336ada3a9",
+  "position": {
+    "x": 0,
+    "y": 453.37232520478591,
+    "z": 0,
+    "height": 266.6138389698599,
+    "width": 397.98877411442857
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "StudentPerformanceFactors"
+                    }
+                  },
+                  "Property": "Teacher_Quality"
+                }
+              },
+              "queryRef": "StudentPerformanceFactors.Teacher_Quality",
+              "nativeQueryRef": "Teacher_Quality",
+              "active": true
+            }
+          ]
+        },
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "StudentPerformanceFactors"
+                    }
+                  },
+                  "Property": "Exam_Score (bins)"
+                }
+              },
+              "queryRef": "StudentPerformanceFactors.Exam_Score (bins)",
+              "nativeQueryRef": "Exam_Score (bins)",
+              "active": true
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "StudentPerformanceFactors"
+                    }
+                  },
+                  "Property": "% Within Exam Bins"
+                }
+              },
+              "queryRef": "StudentPerformanceFactors.% Within Exam Bins",
+              "nativeQueryRef": "% Within Exam Bins"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

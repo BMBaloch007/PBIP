@@ -1,0 +1,9 @@
+{
+  "version": "4.0",
+  "datasetReference": {
+    "byPath": {
+      "path": "../Student Performance Factors.SemanticModel"
+    },
+    "byConnection": null
+  }
+}

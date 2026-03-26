@@ -1,0 +1,66 @@
+table 'Dynamic Axis'
+	lineageTag: ff02a418-e311-48fa-9804-0e0e1aa711df
+
+	measure Measure = SELECTEDVALUE('Dynamic Axis'[Dynamic Axis Fields])
+		lineageTag: 4e64efdc-bbc2-43e0-acbc-0e6ba0a07b97
+
+	column 'Dynamic Axis'
+		lineageTag: f1d6be6c-2da5-49e1-9b5b-440fcf4821c6
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Dynamic Axis Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Dynamic Axis Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dynamic Axis Fields'
+		lineageTag: 2150109f-33be-4ed9-bc4c-67507b7ee1ba
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Dynamic Axis Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dynamic Axis Order'
+		isHidden
+		formatString: 0
+		lineageTag: 52e1f387-928b-4fd4-a72c-bacb9427657b
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dynamic Axis' = calculated
+		mode: import
+		source =
+				{
+				    ("Access_to_Resources", NAMEOF('StudentPerformanceFactors'[Access_to_Resources]), 0),
+				    ("Attendance Groups", NAMEOF('StudentPerformanceFactors'[Attendance Groups]), 1),
+				    ("Distance_from_Home", NAMEOF('StudentPerformanceFactors'[Distance_from_Home]), 2),
+				    ("Extracurricular_Activities", NAMEOF('StudentPerformanceFactors'[Extracurricular_Activities]), 3),
+				    ("Family_Income", NAMEOF('StudentPerformanceFactors'[Family_Income]), 4),
+				    ("Final_Grade", NAMEOF('StudentPerformanceFactors'[Final_Grade]), 5),
+				    ("Gender", NAMEOF('StudentPerformanceFactors'[Gender]), 6),
+				    ("Internet_Access", NAMEOF('StudentPerformanceFactors'[Internet_Access]), 7),
+				    ("Motivation_Level", NAMEOF('StudentPerformanceFactors'[Motivation_Level]), 8),
+				    ("Learning_Disabilities", NAMEOF('StudentPerformanceFactors'[Learning_Disabilities]), 9),
+				    ("Parental_Education_Level", NAMEOF('StudentPerformanceFactors'[Parental_Education_Level]), 10),
+				    ("Parental_Involvement", NAMEOF('StudentPerformanceFactors'[Parental_Involvement]), 11),
+				    ("Peer_Influence", NAMEOF('StudentPerformanceFactors'[Peer_Influence]), 12),
+				    ("PhysicalActivity Groups", NAMEOF('StudentPerformanceFactors'[PhysicalActivity Groups]), 13),
+				    ("School_Type", NAMEOF('StudentPerformanceFactors'[School_Type]), 14),
+				    ("SleepHours Group", NAMEOF('StudentPerformanceFactors'[SleepHours Group]), 15),
+				    ("Teacher_Quality", NAMEOF('StudentPerformanceFactors'[Teacher_Quality]), 16),
+				    ("TutoringSessions Groups", NAMEOF('StudentPerformanceFactors'[TutoringSessions Groups]), 17)
+				}
+
+	annotation PBI_Id = b375aaba0ccd4c6f8f8ec32f293d9886
+

@@ -1,0 +1,348 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
+  "name": "28f553dee267a7250cf8",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 1000,
+    "height": 719.98616417464586,
+    "width": 551.259531783092,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "keyDriversVisual",
+    "query": {
+      "queryState": {
+        "ExplainBy": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "StudentPerformanceFactors"
+                    }
+                  },
+                  "Property": "Access_to_Resources"
+                }
+              },
+              "queryRef": "StudentPerformanceFactors.Access_to_Resources",
+              "nativeQueryRef": "Access_to_Resources"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "StudentPerformanceFactors"
+                    }
+                  },
+                  "Property": "Attendance"
+                }
+              },
+              "queryRef": "Sum(StudentPerformanceFactors.Attendance)",
+              "nativeQueryRef": "Attendance"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "StudentPerformanceFactors"
+                    }
+                  },
+                  "Property": "Distance_from_Home"
+                }
+              },
+              "queryRef": "StudentPerformanceFactors.Distance_from_Home",
+              "nativeQueryRef": "Distance_from_Home"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "StudentPerformanceFactors"
+                    }
+                  },
+                  "Property": "Extracurricular_Activities"
+                }
+              },
+              "queryRef": "StudentPerformanceFactors.Extracurricular_Activities",
+              "nativeQueryRef": "Extracurricular_Activities"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "StudentPerformanceFactors"
+                    }
+                  },
+                  "Property": "Family_Income"
+                }
+              },
+              "queryRef": "StudentPerformanceFactors.Family_Income",
+              "nativeQueryRef": "Family_Income"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "StudentPerformanceFactors"
+                    }
+                  },
+                  "Property": "Gender"
+                }
+              },
+              "queryRef": "StudentPerformanceFactors.Gender",
+              "nativeQueryRef": "Gender"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "StudentPerformanceFactors"
+                    }
+                  },
+                  "Property": "Hours_Studied"
+                }
+              },
+              "queryRef": "Sum(StudentPerformanceFactors.Hours_Studied)",
+              "nativeQueryRef": "Hours_Studied"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "StudentPerformanceFactors"
+                    }
+                  },
+                  "Property": "Internet_Access"
+                }
+              },
+              "queryRef": "StudentPerformanceFactors.Internet_Access",
+              "nativeQueryRef": "Internet_Access"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "StudentPerformanceFactors"
+                    }
+                  },
+                  "Property": "Learning_Disabilities"
+                }
+              },
+              "queryRef": "StudentPerformanceFactors.Learning_Disabilities",
+              "nativeQueryRef": "Learning_Disabilities"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "StudentPerformanceFactors"
+                    }
+                  },
+                  "Property": "Motivation_Level"
+                }
+              },
+              "queryRef": "StudentPerformanceFactors.Motivation_Level",
+              "nativeQueryRef": "Motivation_Level"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "StudentPerformanceFactors"
+                    }
+                  },
+                  "Property": "Parental_Education_Level"
+                }
+              },
+              "queryRef": "StudentPerformanceFactors.Parental_Education_Level",
+              "nativeQueryRef": "Parental_Education_Level"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "StudentPerformanceFactors"
+                    }
+                  },
+                  "Property": "Parental_Involvement"
+                }
+              },
+              "queryRef": "StudentPerformanceFactors.Parental_Involvement",
+              "nativeQueryRef": "Parental_Involvement"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "StudentPerformanceFactors"
+                    }
+                  },
+                  "Property": "Peer_Influence"
+                }
+              },
+              "queryRef": "StudentPerformanceFactors.Peer_Influence",
+              "nativeQueryRef": "Peer_Influence"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "StudentPerformanceFactors"
+                    }
+                  },
+                  "Property": "Physical_Activity"
+                }
+              },
+              "queryRef": "Sum(StudentPerformanceFactors.Physical_Activity)",
+              "nativeQueryRef": "Physical_Activity"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "StudentPerformanceFactors"
+                    }
+                  },
+                  "Property": "Previous_Scores"
+                }
+              },
+              "queryRef": "Sum(StudentPerformanceFactors.Previous_Scores)",
+              "nativeQueryRef": "Previous_Scores"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "StudentPerformanceFactors"
+                    }
+                  },
+                  "Property": "School_Type"
+                }
+              },
+              "queryRef": "StudentPerformanceFactors.School_Type",
+              "nativeQueryRef": "School_Type"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "StudentPerformanceFactors"
+                    }
+                  },
+                  "Property": "Sleep_Hours"
+                }
+              },
+              "queryRef": "Sum(StudentPerformanceFactors.Sleep_Hours)",
+              "nativeQueryRef": "Sleep_Hours"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "StudentPerformanceFactors"
+                    }
+                  },
+                  "Property": "Teacher_Quality"
+                }
+              },
+              "queryRef": "StudentPerformanceFactors.Teacher_Quality",
+              "nativeQueryRef": "Teacher_Quality"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "StudentPerformanceFactors"
+                    }
+                  },
+                  "Property": "Tutoring_Sessions"
+                }
+              },
+              "queryRef": "Sum(StudentPerformanceFactors.Tutoring_Sessions)",
+              "nativeQueryRef": "Tutoring_Sessions"
+            }
+          ]
+        },
+        "Target": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "StudentPerformanceFactors"
+                    }
+                  },
+                  "Property": "Exam_Score"
+                }
+              },
+              "queryRef": "StudentPerformanceFactors.Exam_Score",
+              "nativeQueryRef": "Exam_Score"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "StudentPerformanceFactors"
+                  }
+                },
+                "Property": "Access_to_Resources"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "keyDrivers": [
+        {
+          "properties": {
+            "selectedAnalysis": {
+              "expr": {
+                "Literal": {
+                  "Value": "'topProfiles'"
+                }
+              }
+            },
+            "numericTargetSelectedKind": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,354 @@
+table StudentPerformanceFactors
+	lineageTag: 845eca3f-1bf1-46e7-a048-dfee756b2c6f
+
+	measure 'Total Students' = COUNTROWS(StudentPerformanceFactors)
+		formatString: 0
+		lineageTag: ab0f4917-86ac-4c67-aa60-bde53268bb30
+
+	measure 'Average Score' = AVERAGE(StudentPerformanceFactors[Exam_Score])
+		lineageTag: 9d6bc49c-e106-462a-a940-a2264e20cf34
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'All Average' = CALCULATE([Average Score], ALL(StudentPerformanceFactors))
+		lineageTag: 6b8ae4c7-8bde-4d79-bcbe-5260a2fc034d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Diff in Average' = [Average Score] - [All Average]
+		lineageTag: 18281821-66f2-40b2-a2c7-10664281d6b3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Previous Score' = AVERAGE(StudentPerformanceFactors[Previous_Scores])
+		lineageTag: f0bd63a8-6cd5-4178-9aa9-83e80c66abc1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'All Average Previous Score' = CALCULATE([Average Previous Score], ALL(StudentPerformanceFactors))
+		lineageTag: 5a20a104-78a3-4810-b292-d4ae69cd26d5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Diff in Prev Average' = [Average Previous Score] - [All Average Previous Score]
+		lineageTag: c46d9cef-818a-4a27-9092-4a878045f756
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% Within Exam Bins' = ```
+			
+			VAR CurrentGender = SELECTEDVALUE('Dynamic Axis'[Dynamic Axis Fields]) //SELECTEDVALUE(StudentPerformanceFactors[Teacher_Quality])
+			VAR TotalInCategory = 
+			    CALCULATE(
+			        COUNTROWS(StudentPerformanceFactors),
+			        ALLEXCEPT(StudentPerformanceFactors, StudentPerformanceFactors[Teacher_Quality])
+			    )
+			RETURN
+			DIVIDE(COUNTROWS(StudentPerformanceFactors), TotalInCategory)
+			
+			```
+		lineageTag: 60ceeaf2-6bd1-405d-b01b-7cc03accc3b4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Hours_Studied
+		dataType: int64
+		formatString: 0
+		lineageTag: 6f3cd29e-71d7-4a8d-8110-11a9ba4fbab7
+		summarizeBy: sum
+		sourceColumn: Hours_Studied
+
+		annotation SummarizationSetBy = Automatic
+
+	column Attendance
+		dataType: int64
+		formatString: 0
+		lineageTag: dd14fe85-2f96-4806-bc52-78f283e34220
+		summarizeBy: sum
+		sourceColumn: Attendance
+
+		annotation SummarizationSetBy = Automatic
+
+	column Parental_Involvement
+		dataType: string
+		lineageTag: 7c3e21d1-a7d9-4d12-acc6-f6814aa0dfea
+		summarizeBy: none
+		sourceColumn: Parental_Involvement
+
+		annotation SummarizationSetBy = Automatic
+
+	column Access_to_Resources
+		dataType: string
+		lineageTag: dcbcdb17-2c0b-45a9-94ab-80898c882b7d
+		summarizeBy: none
+		sourceColumn: Access_to_Resources
+
+		annotation SummarizationSetBy = Automatic
+
+	column Extracurricular_Activities
+		dataType: string
+		lineageTag: e2529906-6fc8-4b30-afd8-5c21ebe7eb9c
+		summarizeBy: none
+		sourceColumn: Extracurricular_Activities
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sleep_Hours
+		dataType: int64
+		formatString: 0
+		lineageTag: 8a279051-78fc-430a-a09f-7b1ca2b100f5
+		summarizeBy: sum
+		sourceColumn: Sleep_Hours
+
+		annotation SummarizationSetBy = Automatic
+
+	column Previous_Scores
+		dataType: int64
+		formatString: 0
+		lineageTag: 1636e4e1-4b05-452f-9674-745616cb4a7f
+		summarizeBy: sum
+		sourceColumn: Previous_Scores
+
+		annotation SummarizationSetBy = Automatic
+
+	column Motivation_Level
+		dataType: string
+		lineageTag: a2e17f3a-d312-44cf-b7f5-4f5dad7d94f9
+		summarizeBy: none
+		sourceColumn: Motivation_Level
+
+		annotation SummarizationSetBy = Automatic
+
+	column Internet_Access
+		dataType: string
+		lineageTag: e5524532-eb3d-49d4-8b63-d1e3d99afd04
+		summarizeBy: none
+		sourceColumn: Internet_Access
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tutoring_Sessions
+		dataType: int64
+		formatString: 0
+		lineageTag: 9c229ccd-231a-4425-8da4-b56be67502aa
+		summarizeBy: sum
+		sourceColumn: Tutoring_Sessions
+
+		annotation SummarizationSetBy = Automatic
+
+	column Family_Income
+		dataType: string
+		lineageTag: dbc26899-1c76-43a6-8927-8ec1e9083eab
+		summarizeBy: none
+		sourceColumn: Family_Income
+
+		annotation SummarizationSetBy = Automatic
+
+	column Teacher_Quality
+		dataType: string
+		lineageTag: 3c2617e7-1c6d-42b2-af22-2f5faa8cc599
+		summarizeBy: none
+		sourceColumn: Teacher_Quality
+
+		annotation SummarizationSetBy = Automatic
+
+	column School_Type
+		dataType: string
+		lineageTag: 245e2b92-bf2c-429b-b1e8-7a7350c115af
+		summarizeBy: none
+		sourceColumn: School_Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Peer_Influence
+		dataType: string
+		lineageTag: 6c81671c-7f42-4e1f-bb46-bb63d4d86da0
+		summarizeBy: none
+		sourceColumn: Peer_Influence
+
+		annotation SummarizationSetBy = Automatic
+
+	column Physical_Activity
+		dataType: int64
+		formatString: 0
+		lineageTag: 96a85fe2-1de9-42c5-bf6c-778412f1a085
+		summarizeBy: sum
+		sourceColumn: Physical_Activity
+
+		annotation SummarizationSetBy = Automatic
+
+	column Learning_Disabilities
+		dataType: string
+		lineageTag: 834277a2-9838-448d-96ec-1b1190d762d6
+		summarizeBy: none
+		sourceColumn: Learning_Disabilities
+
+		annotation SummarizationSetBy = Automatic
+
+	column Parental_Education_Level
+		dataType: string
+		lineageTag: 6c622a7a-8a2b-41c5-9cc5-d009b3819a6a
+		summarizeBy: none
+		sourceColumn: Parental_Education_Level
+
+		annotation SummarizationSetBy = Automatic
+
+	column Distance_from_Home
+		dataType: string
+		lineageTag: 5c166a40-d36f-4def-bc07-0524451dda26
+		summarizeBy: none
+		sourceColumn: Distance_from_Home
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: string
+		lineageTag: 43657458-e6c9-4793-85f1-fee6b25a7e3c
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column Exam_Score
+		dataType: int64
+		formatString: 0
+		lineageTag: 8dcb4f63-975b-4cff-9828-0add23b4156e
+		summarizeBy: sum
+		sourceColumn: Exam_Score
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation __PBI_SemanticLinks = [{"LinkTarget":{"TableName":"StudentPerformanceFactors","TableItemName":"Exam_Score (bins)","ObjectType":4},"LinkType":"UsedInGroup"}]
+
+	column Final_Grade
+		dataType: string
+		lineageTag: 3b8d6060-9cf8-4527-920b-370b6a1ecc4f
+		summarizeBy: none
+		sourceColumn: Final_Grade
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Attendance Groups'
+		dataType: string
+		lineageTag: e4a53f3f-12c9-46c0-8375-50f82e92311b
+		summarizeBy: none
+		sourceColumn: Attendance Groups
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Exam_Score (bins)' = ```
+			VAR __Count = 9
+			
+			VAR __Min = MIN('StudentPerformanceFactors'[Exam_Score])
+			
+			VAR __Max = MAX('StudentPerformanceFactors'[Exam_Score])
+			
+			VAR __Difference = (__Max - __Min)
+			
+			VAR __Size = IF(__Difference > 0, __Difference / __Count, 1)
+			
+			VAR __BinNumber = 
+				INT(('StudentPerformanceFactors'[Exam_Score] - __Min) / __Size)
+			
+			RETURN
+				IF(
+					ISBLANK('StudentPerformanceFactors'[Exam_Score]),
+					BLANK(),
+					__Min + (MIN(__BinNumber, __Count - 1) * __Size)
+				)
+			```
+		lineageTag: 136cbc68-f643-43cd-9a21-627d2baec691
+		summarizeBy: none
+
+		extendedProperty GroupingMetadata =
+				{
+				  "version": 0,
+				  "groupedColumns": [
+				    {
+				      "Column": {
+				        "Expression": {
+				          "SourceRef": {
+				            "Entity": "StudentPerformanceFactors"
+				          }
+				        },
+				        "Property": "Exam_Score"
+				      }
+				    }
+				  ]
+				}
+
+		annotation GroupingDesignState = {"Version":0,"Sources":[{"Name":"s","Entity":"StudentPerformanceFactors"}],"GroupedColumns":[{"Column":{"Expression":{"SourceRef":{"Source":"s"}},"Property":"Exam_Score"}}],"BinItem":{"Expression":{"Member":{"Expression":{"Discretize":{"Expression":{"Column":{"Expression":{"SourceRef":{"Source":"s"}},"Property":"Exam_Score"}},"Count":9}},"Member":"Min"}}}}
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'SleepHours Group'
+		dataType: string
+		lineageTag: e8f24613-4e41-4f5c-951a-fd3e43f339a8
+		summarizeBy: none
+		sourceColumn: SleepHours Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TutoringSessions Groups'
+		dataType: string
+		lineageTag: ee1a7aa2-cccf-489f-9b06-1c77b03d037f
+		summarizeBy: none
+		sourceColumn: TutoringSessions Groups
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PhysicalActivity Groups'
+		dataType: string
+		lineageTag: a510e35f-b166-4fc7-a19d-2ce7254b09a4
+		summarizeBy: none
+		sourceColumn: PhysicalActivity Groups
+
+		annotation SummarizationSetBy = Automatic
+
+	column Change(PrevExamScore)
+		dataType: int64
+		formatString: 0
+		lineageTag: 845ce6eb-55fb-4c0c-8645-2645ad6e0659
+		summarizeBy: sum
+		sourceColumn: Change(PrevExamScore)
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Score Change %'
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 11e87d25-bc72-4607-92d8-6bfcf0e8e000
+		summarizeBy: sum
+		sourceColumn: Score Change %
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	partition StudentPerformanceFactors = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\Datasets\Data Visualization\StudentPerformanceFactors.csv"),[Delimiter=",", Columns=20, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Hours_Studied", Int64.Type}, {"Attendance", Int64.Type}, {"Parental_Involvement", type text}, {"Access_to_Resources", type text}, {"Extracurricular_Activities", type text}, {"Sleep_Hours", Int64.Type}, {"Previous_Scores", Int64.Type}, {"Motivation_Level", type text}, {"Internet_Access", type text}, {"Tutoring_Sessions", Int64.Type}, {"Family_Income", type text}, {"Teacher_Quality", type text}, {"School_Type", type text}, {"Peer_Influence", type text}, {"Physical_Activity", Int64.Type}, {"Learning_Disabilities", type text}, {"Parental_Education_Level", type text}, {"Distance_from_Home", type text}, {"Gender", type text}, {"Exam_Score", Int64.Type}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Changed Type", each ([Exam_Score] <> 101)),
+				    #"Added Conditional Column" = Table.AddColumn(#"Filtered Rows", "Final_Grade", each if [Exam_Score] >= 90 then "A+" else if [Exam_Score] >= 80 then "A" else if [Exam_Score] >= 70 then "B" else if [Exam_Score] >= 60 then "C" else if [Exam_Score] >= 50 then "D" else "F"),
+				    #"Added Conditional Column1" = Table.AddColumn(#"Added Conditional Column", "Attendance Groups", each if [Attendance] >= 90 then "90-100" else if [Attendance] >= 80 then "80-89" else if [Attendance] >= 70 then "70-79" else if [Attendance] >= 60 then "60-69" else "0-59"),
+				    #"Filtered Rows1" = Table.SelectRows(#"Added Conditional Column1", each ([Teacher_Quality] <> "") and ([Parental_Education_Level] <> "") and ([Distance_from_Home] <> "")),
+				    #"Added Conditional Column2" = Table.AddColumn(#"Filtered Rows1", "SleepHours Group", each if [Sleep_Hours] < 6 then "Low" else if [Sleep_Hours] >= 6 then "Normal" else if [Sleep_Hours] > 8 then "High" else "Others"),
+				    #"Added Conditional Column3" = Table.AddColumn(#"Added Conditional Column2", "TutoringSessions Groups", each if [Tutoring_Sessions] = 0 then "None" else if [Tutoring_Sessions] < 3 then "Low" else if [Tutoring_Sessions] <= 5 then "Normal" else if [Tutoring_Sessions] > 5 then "High" else "Others"),
+				    #"Added Conditional Column4" = Table.AddColumn(#"Added Conditional Column3", "PhysicalActivity Groups", each if [Physical_Activity] = 0 then "None" else if [Physical_Activity] < 3 then "Low" else if [Physical_Activity] < 5 then "Normal" else if [Physical_Activity] >= 5 then "High" else "Others"),
+				    #"Added Custom" = Table.AddColumn(#"Added Conditional Column4", "Change(PrevExamScore)", each [Exam_Score]-[Previous_Scores]),
+				    #"Added Custom1" = Table.AddColumn(#"Added Custom", "Score Change %", each ([Exam_Score]-[Previous_Scores])/[Previous_Scores])
+				in
+				    #"Added Custom1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
